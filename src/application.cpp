@@ -1,0 +1,43 @@
+//
+// Created by Michael on 1/26/2026.
+//
+
+#include "../include/application.hpp"
+
+#include <stdexcept>
+
+#include "SDL3/SDL_init.h"
+#include "SDL3/SDL_log.h"
+#include "SDL3/SDL_video.h"
+
+application::application() {
+    SDL_Init(INIT_FLAGS);
+    window = SDL_CreateWindow("Chip-48", WIDTH, HEIGHT, 0);
+
+    if (window == nullptr) {
+        SDL_LogError(SDL_LOG_CATEGORY_ERROR, "Could not create window %s\n", SDL_GetError());
+        return;
+    }
+
+    isRunning = true;
+    startLoop();
+}
+
+application::~application() {
+    SDL_DestroyWindow(window);
+    SDL_Quit();
+}
+
+void application::startLoop() {
+    while (isRunning) {
+        SDL_Event event;
+
+        while (SDL_PollEvent(&event)) {
+            switch (event.type) {
+                case SDL_EVENT_QUIT: isRunning = false;
+                break;
+                default: ;
+            }
+        }
+    }
+}
