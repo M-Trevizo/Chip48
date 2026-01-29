@@ -1,5 +1,6 @@
 #include <iostream>
 #include "include/application.hpp"
+#include "include/cpu.hpp"
 
 int main(int argc, char *argv[]) {
 
@@ -9,13 +10,15 @@ int main(int argc, char *argv[]) {
         return 1;
     }
 
-    if (const std::string filePath = argv[1]; !filePath.ends_with(".ch8")) {
+    const std::string filePath = argv[1];
+    if (!filePath.ends_with(".ch8")) {
         std::cout << "File extension not supported." << std::endl;
         std::cout << "File extensions supported: .ch8" << std::endl;
         return 1;
     }
 
-    application();
+    cpu cpu(filePath);
+    application app;
 
     return 0;
 
