@@ -8,14 +8,14 @@
 
 #include "SDL3/SDL_init.h"
 #include "SDL3/SDL_log.h"
+#include "SDL3/SDL_render.h"
 #include "SDL3/SDL_video.h"
 
 application::application() {
     SDL_Init(INIT_FLAGS);
-    window = SDL_CreateWindow("Chip-48", WIDTH, HEIGHT, 0);
 
-    if (window == nullptr) {
-        SDL_LogError(SDL_LOG_CATEGORY_ERROR, "Could not create window %s\n", SDL_GetError());
+    if (!SDL_CreateWindowAndRenderer("Chip-48", WIDTH, HEIGHT, 0, &window, &renderer)) {
+        SDL_LogError(SDL_LOG_CATEGORY_ERROR, "Could not create window and renderer %s\n", SDL_GetError());
         return;
     }
 
@@ -25,6 +25,7 @@ application::application() {
 
 application::~application() {
     SDL_DestroyWindow(window);
+    SDL_DestroyRenderer(renderer);
     SDL_Quit();
 }
 
