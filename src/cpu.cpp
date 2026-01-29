@@ -53,3 +53,10 @@ void cpu::loadFont() {
         address++;
     }
 }
+
+uint16_t cpu::fetch() {
+    const uint16_t instruction = ram[PC] << 8 | ram[PC + 1];
+    PC += 2;
+    return instruction;
+}
+

@@ -19,9 +19,11 @@ private:
     uint16_t PC = 0x200;
     uint16_t SP = 0;
 
+    int instructionCounter = 0;
     std::string path;
     void loadProgram();
     void loadFont();
+    uint16_t fetch();
 
 public:
     explicit cpu(const std::string& filePath);
