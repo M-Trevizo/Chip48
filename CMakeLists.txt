@@ -10,6 +10,8 @@ add_subdirectory(vendored/SDL EXCLUDE_FROM_ALL)
 add_executable(Chip48 main.cpp
         src/application.cpp
         include/application.hpp
+        src/cpu.cpp
+        include/cpu.hpp
 )
 
 target_link_libraries(Chip48 PRIVATE SDL3::SDL3)
