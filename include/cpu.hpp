@@ -19,10 +19,11 @@ private:
     uint16_t PC = 0x200;
     uint16_t SP = 0;
 
-    void loadProgram(const std::string& path);
+    std::string path;
+    void loadProgram();
     void loadFont();
 
 public:
-    cpu();
-    ~cpu();
+    explicit cpu(const std::string& filePath);
+
 };

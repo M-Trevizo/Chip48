@@ -6,11 +6,13 @@
 
 #include <iostream>
 
-cpu::cpu() {
-
+cpu::cpu(const std::string& filePath) {
+    path = filePath;
+    loadProgram();
+    loadFont();
 }
 
-void cpu::loadProgram(const std::string& path) {
+void cpu::loadProgram() {
     std::ifstream file(path, std::ios::in | std::ios::binary);
     if (!file.is_open()) {
         std::cout << "Unable to open file: " << path << std::endl;
