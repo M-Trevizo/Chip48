@@ -1,0 +1,28 @@
+//
+// Created by Michael on 1/28/2026.
+//
+
+#pragma once
+
+#include <array>
+#include <cstdint>
+#include <fstream>
+#include <string>
+
+class cpu {
+private:
+    std::array<uint8_t, 4096> ram = {};
+    std::array<uint8_t, 16> registers = {};
+    uint8_t DT = 0;
+    uint8_t ST = 0;
+    uint16_t I = 0;
+    uint16_t PC = 0x200;
+    uint16_t SP = 0;
+
+    void loadProgram(const std::string& path);
+    void loadFont();
+
+public:
+    cpu();
+    ~cpu();
+};
