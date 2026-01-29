@@ -4,6 +4,7 @@
 
 #pragma once
 #include "SDL3/SDL_init.h"
+#include "SDL3/SDL_render.h"
 #include "SDL3/SDL_video.h"
 
 class application {
@@ -12,7 +13,8 @@ private:
     static constexpr int HEIGHT = 480;
     static constexpr SDL_InitFlags INIT_FLAGS = SDL_INIT_AUDIO | SDL_INIT_VIDEO;
     bool isRunning = false;
-    SDL_Window *window;
+    SDL_Window *window = nullptr;
+    SDL_Renderer *renderer = nullptr;
 
     void startLoop();
 
