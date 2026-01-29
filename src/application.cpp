@@ -19,6 +19,11 @@ application::application() {
         return;
     }
 
+    if (!SDL_SetRenderLogicalPresentation(renderer, 64, 32, SDL_LOGICAL_PRESENTATION_INTEGER_SCALE)) {
+        SDL_LogError(SDL_LOG_CATEGORY_RENDER, "Could not set logical presentation %s\n", SDL_GetError());
+        return;
+    }
+
     isRunning = true;
     startLoop();
 }
