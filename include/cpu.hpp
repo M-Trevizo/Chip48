@@ -6,16 +6,17 @@
 
 #include <array>
 #include <cstdint>
-#include <fstream>
 #include <string>
 
 class cpu {
 private:
-    std::array<uint8_t, 4096> ram = {};
-    std::array<uint8_t, 16> registers = {};
+    uint8_t vRegs[16] = {};
     uint8_t DT = 0;
     uint8_t ST = 0;
     uint16_t I = 0;
+
+    std::array<uint8_t, 4096> ram = {};
+    std::array<uint16_t, 16> stack = {};
     uint16_t PC = 0x200;
     uint16_t SP = 0;
 
@@ -28,4 +29,13 @@ private:
 public:
     explicit cpu(const std::string& filePath);
 
+    // Loads
+    static void loadImmediate(uint8_t &reg, uint8_t byte);
+    void loadImmediate(uint16_t address);
+    static void loadRegister(uint8_t &regX, const uint8_t &regY);
+    void loadSprite(const uint8_t &regX);
+
+    // Display
+    void clearScreen();
+    void drawScreen();
 };

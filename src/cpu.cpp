@@ -4,6 +4,7 @@
 
 #include "../include/cpu.hpp"
 
+#include <fstream>
 #include <iostream>
 
 cpu::cpu(const std::string& filePath) {
@@ -60,3 +61,27 @@ uint16_t cpu::fetch() {
     return instruction;
 }
 
+/* Loads */
+
+// 6NNN
+void cpu::loadImmediate(uint8_t &reg, const uint8_t byte) {
+   reg = byte;
+}
+
+// ANNN
+void cpu::loadImmediate(const uint16_t address) {
+    I = address;
+}
+
+// 8XY0, FX07, FX15, FX18
+void cpu::loadRegister(uint8_t &regX, const uint8_t &regY) {
+    regX = regY;
+}
+
+// FX29
+void cpu::loadSprite(const uint8_t &regX) {
+    constexpr uint8_t spriteStart = 0x50;
+    constexpr uint8_t spriteWidth = 5;
+    const uint8_t offset = regX * spriteWidth;
+    I = spriteStart + offset;
+}
