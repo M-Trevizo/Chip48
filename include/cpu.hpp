@@ -19,6 +19,7 @@ private:
     std::array<uint16_t, 16> stack = {};
     uint16_t PC = 0x200;
     uint16_t SP = 0;
+    std::array<uint8_t, 64 * 32> display = {};
 
     int instructionCounter = 0;
     std::string path;
@@ -37,5 +38,5 @@ public:
 
     // Display
     void clearScreen();
-    void drawScreen();
+    void drawScreen(const uint8_t& regX, const uint8_t& regY, uint8_t numBytes);
 };

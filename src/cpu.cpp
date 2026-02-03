@@ -4,6 +4,7 @@
 
 #include "../include/cpu.hpp"
 
+#include <bitset>
 #include <fstream>
 #include <iostream>
 
@@ -84,4 +85,28 @@ void cpu::loadSprite(const uint8_t &regX) {
     constexpr uint8_t spriteWidth = 5;
     const uint8_t offset = regX * spriteWidth;
     I = spriteStart + offset;
+}
+
+/* Display */
+
+// 00E0
+void cpu::clearScreen() {
+    for (uint8_t& pixel : display) {
+        pixel = 0;
+    }
+}
+
+// DXYN
+void cpu::drawScreen(const uint8_t& regX, const uint8_t& regY, const uint8_t numBytes) {
+    int x = regX % 64;
+    int y = regY % 32;
+    for (int idx = I; idx <= numBytes; idx++) {
+        std::bitset<8> byte = ram[idx];
+        const int offset = y * 64;
+        for (std::size_t i = 0; i < byte.size(); i++) {
+            display[x + offset] = static_cast<uint8_t>(byte[i]);
+            x++;
+        }
+        y++;
+    }
 }
