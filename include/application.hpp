@@ -3,6 +3,8 @@
 //
 
 #pragma once
+#include <array>
+
 #include "SDL3/SDL_init.h"
 #include "SDL3/SDL_render.h"
 #include "SDL3/SDL_video.h"
@@ -15,8 +17,11 @@ private:
     bool isRunning = false;
     SDL_Window *window = nullptr;
     SDL_Renderer *renderer = nullptr;
+    std::array<SDL_FPoint, 64 * 32> points = {};
 
     void startLoop();
+    void draw() const;
+    void clear() const;
 
 public:
     application();

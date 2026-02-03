@@ -45,5 +45,19 @@ void application::startLoop() {
                 default: ;
             }
         }
+
+        clear();
+        draw();
     }
+}
+
+void application::draw() const {
+    SDL_SetRenderDrawColor(renderer, 255, 255,255 ,255);
+    SDL_RenderPoints(renderer, &points.front(), static_cast<int>(points.size()));
+}
+
+
+void application::clear() const {
+    SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
+    SDL_RenderClear(renderer);
 }
