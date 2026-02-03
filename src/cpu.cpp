@@ -64,7 +64,7 @@ uint16_t cpu::fetch() {
 
 /* Loads */
 
-// 6NNN
+// 6XNN
 void cpu::loadImmediate(uint8_t &reg, const uint8_t byte) {
    reg = byte;
 }
@@ -109,4 +109,19 @@ void cpu::drawScreen(const uint8_t& regX, const uint8_t& regY, const uint8_t num
         }
         y++;
     }
+}
+
+/* Jumps */
+
+// 1NNN, BNNN
+void cpu::jump(const uint16_t address, const uint8_t offset = 0) {
+    PC = address + offset;
+}
+
+
+/* Arithmetic */
+
+// 7XNN
+void cpu::add(uint8_t &reg, const uint8_t byte) {
+    reg += byte;
 }

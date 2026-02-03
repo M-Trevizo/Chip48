@@ -39,4 +39,10 @@ public:
     // Display
     void clearScreen();
     void drawScreen(const uint8_t& regX, const uint8_t& regY, uint8_t numBytes);
+
+    // Jumps
+    void jump(uint16_t address, uint8_t offset);
+
+    // arithmetic
+    static void add(uint8_t& reg, uint8_t byte);
 };
