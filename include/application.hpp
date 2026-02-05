@@ -5,6 +5,7 @@
 #pragma once
 #include <array>
 
+#include "cpu.hpp"
 #include "SDL3/SDL_init.h"
 #include "SDL3/SDL_render.h"
 #include "SDL3/SDL_video.h"
@@ -18,12 +19,13 @@ private:
     SDL_Window *window = nullptr;
     SDL_Renderer *renderer = nullptr;
     std::array<SDL_FPoint, 64 * 32> points = {};
+    cpu cpu;
 
     void startLoop();
     void draw() const;
     void clear() const;
 
 public:
-    application();
+    explicit application(const std::string& filePath);
     ~application();
 };

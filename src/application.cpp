@@ -11,7 +11,7 @@
 #include "SDL3/SDL_render.h"
 #include "SDL3/SDL_video.h"
 
-application::application() {
+application::application(const std::string& filePath): cpu(filePath) {
     SDL_Init(INIT_FLAGS);
 
     if (!SDL_CreateWindowAndRenderer("Chip-48", WIDTH, HEIGHT, 0, &window, &renderer)) {
@@ -47,6 +47,7 @@ void application::startLoop() {
         }
 
         clear();
+        cpu.instructionCycle();
         draw();
     }
 }
