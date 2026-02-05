@@ -26,9 +26,14 @@ private:
     void loadProgram();
     void loadFont();
     uint16_t fetch();
+    std::array<uint8_t, 4> decode(uint16_t opcode);
+    void execute(std::array<uint8_t, 4> nibbles);
 
 public:
     explicit cpu(const std::string& filePath);
+
+    void instructionCycle();
+    std::array<uint8_t, 64 * 32> getDisplay() const { return display; }
 
     // Loads
     static void loadImmediate(uint8_t &reg, uint8_t byte);
@@ -41,7 +46,7 @@ public:
     void drawScreen(const uint8_t& regX, const uint8_t& regY, uint8_t numBytes);
 
     // Jumps
-    void jump(uint16_t address, uint8_t offset);
+    void jump(uint16_t address, uint8_t offset = 0);
 
     // arithmetic
     static void add(uint8_t& reg, uint8_t byte);

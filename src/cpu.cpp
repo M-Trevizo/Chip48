@@ -14,11 +14,16 @@ cpu::cpu(const std::string& filePath) {
     loadFont();
 }
 
+void cpu::instructionCycle() {
+    const uint16_t opcode = fetch();
+    const std::array<uint8_t, 4> nibbles = decode(opcode);
+    execute(nibbles);
+}
+
 void cpu::loadProgram() {
     std::ifstream file(path, std::ios::in | std::ios::binary);
     if (!file.is_open()) {
-        std::cout << "Unable to open file: " << path << std::endl;
-        return;
+        throw std::runtime_error("Unable to open file: " + path);
     }
 
     uint16_t address = 0x200;
@@ -60,6 +65,43 @@ uint16_t cpu::fetch() {
     const uint16_t instruction = ram[PC] << 8 | ram[PC + 1];
     PC += 2;
     return instruction;
+}
+
+std::array<uint8_t, 4> cpu::decode(uint16_t opcode) {
+    std::array<uint8_t, 4> nibbles = {};
+    const uint8_t highByte = (opcode & 0xFF00) >> 8;
+    const uint8_t lowByte = (opcode & 0x00FF);
+
+    constexpr uint8_t mask1 = 0xF0;
+    constexpr uint8_t mask2 = 0x0F;
+
+    nibbles[0] = highByte & mask1;
+    nibbles[1] = highByte & mask2;
+    nibbles[2] = lowByte & mask1;
+    nibbles[3] = lowByte & mask2;
+    return nibbles;
+}
+
+void cpu::execute(const std::array<uint8_t, 4> nibbles) {
+    switch (nibbles[0]) {
+        case 0x0:
+            switch (nibbles[3]) {
+                case 0x0: clearScreen();
+                break;
+            default: ;
+            }
+        case 0x1: jump(nibbles[1] << 8 | nibbles[2] << 4 | nibbles[3]);
+            break;
+        case 0x6: loadImmediate(vRegs[nibbles[1]], nibbles[2] << 4 | nibbles[3]);
+            break;
+        case 0x7: add(vRegs[nibbles[1]], nibbles[2] << 4 | nibbles[3]);
+            break;
+        case 0xA: loadImmediate(nibbles[1] << 8 | nibbles[2] << 4 | nibbles[3]);
+            break;
+        case 0xD: drawScreen(vRegs[nibbles[1]], vRegs[nibbles[2]], nibbles[3]);
+            break;
+        default: ;
+    }
 }
 
 /* Loads */
@@ -114,7 +156,7 @@ void cpu::drawScreen(const uint8_t& regX, const uint8_t& regY, const uint8_t num
 /* Jumps */
 
 // 1NNN, BNNN
-void cpu::jump(const uint16_t address, const uint8_t offset = 0) {
+void cpu::jump(const uint16_t address, const uint8_t offset) {
     PC = address + offset;
 }
 
