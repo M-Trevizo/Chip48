@@ -4,6 +4,7 @@
 
 #pragma once
 #include <array>
+#include <vector>
 
 #include "cpu.hpp"
 #include "SDL3/SDL_init.h"
@@ -18,12 +19,14 @@ private:
     bool isRunning = false;
     SDL_Window *window = nullptr;
     SDL_Renderer *renderer = nullptr;
-    std::array<SDL_FPoint, 64 * 32> points = {};
+    std::vector<SDL_FPoint> points = {};
     cpu cpu;
 
     void startLoop();
-    void draw() const;
-    void clear() const;
+    void draw();
+    void clear();
+    void createSDLPoints(const DisplayArray& display);
+    void clearSDLPoints();
 
 public:
     explicit application(const std::string& filePath);
