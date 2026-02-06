@@ -8,6 +8,8 @@
 #include <cstdint>
 #include <string>
 
+using DisplayArray = std::array<uint8_t, 64 * 32>;
+
 class cpu {
 private:
     uint8_t vRegs[16] = {};
@@ -33,7 +35,7 @@ public:
     explicit cpu(const std::string& filePath);
 
     void instructionCycle();
-    std::array<uint8_t, 64 * 32> getDisplay() const { return display; }
+    DisplayArray getDisplay() const { return display; }
 
     // Loads
     static void loadImmediate(uint8_t &reg, uint8_t byte);
