@@ -67,7 +67,7 @@ uint16_t cpu::fetch() {
     return instruction;
 }
 
-std::array<uint8_t, 4> cpu::decode(uint16_t opcode) {
+std::array<uint8_t, 4> cpu::decode(const uint16_t opcode) {
     std::array<uint8_t, 4> nibbles = {};
     const uint8_t highByte = (opcode & 0xFF00) >> 8;
     const uint8_t lowByte = (opcode & 0x00FF);
@@ -75,9 +75,9 @@ std::array<uint8_t, 4> cpu::decode(uint16_t opcode) {
     constexpr uint8_t mask1 = 0xF0;
     constexpr uint8_t mask2 = 0x0F;
 
-    nibbles[0] = highByte & mask1;
+    nibbles[0] = (highByte & mask1) >> 4;
     nibbles[1] = highByte & mask2;
-    nibbles[2] = lowByte & mask1;
+    nibbles[2] = (lowByte & mask1) >> 4;
     nibbles[3] = lowByte & mask2;
     return nibbles;
 }
@@ -90,6 +90,7 @@ void cpu::execute(const std::array<uint8_t, 4> nibbles) {
                 break;
             default: ;
             }
+            break;
         case 0x1: jump(nibbles[1] << 8 | nibbles[2] << 4 | nibbles[3]);
             break;
         case 0x6: loadImmediate(vRegs[nibbles[1]], nibbles[2] << 4 | nibbles[3]);
@@ -142,13 +143,14 @@ void cpu::clearScreen() {
 void cpu::drawScreen(const uint8_t& regX, const uint8_t& regY, const uint8_t numBytes) {
     int x = regX % 64;
     int y = regY % 32;
-    for (int idx = I; idx <= numBytes; idx++) {
+    for (int idx = I; idx < numBytes + I; idx++) {
         std::bitset<8> byte = ram[idx];
         const int offset = y * 64;
-        for (std::size_t i = 0; i < byte.size(); i++) {
+        for (int i = byte.size() - 1; i >= 0; i--) {
             display[x + offset] = static_cast<uint8_t>(byte[i]);
             x++;
         }
+        x = regX % 64;
         y++;
     }
 }
