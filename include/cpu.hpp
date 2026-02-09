@@ -44,6 +44,7 @@ public:
     void loadImmediate(uint16_t address);
     static void loadRegister(uint8_t &regX, const uint8_t &regY);
     void loadSprite(const uint8_t &regX);
+    void loadStoreIndex(uint8_t regX, bool storeFlag);
 
     // Display
     void clearScreen();

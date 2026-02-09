@@ -141,6 +141,27 @@ void cpu::loadSprite(const uint8_t &regX) {
     I = spriteStart + offset;
 }
 
+// FX55, FX65
+// Store V0 - Vx starting at register I if flag is set
+// Otherwise read V0 - Vx from memory starting at I
+void cpu::loadStoreIndex(uint8_t regX, bool storeFlag) {
+    uint8_t reg = 0;
+    if (storeFlag) {
+        while (reg <= regX) {
+            ram[I] = vRegs[reg];
+            I++;
+            reg++;
+        }
+    }
+    else {
+        while (reg <= regX) {
+            vRegs[reg] = ram[I];
+            I++;
+            reg++;
+        }
+    }
+}
+
 /* Display */
 
 // 00E0
