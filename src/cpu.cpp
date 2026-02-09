@@ -5,8 +5,10 @@
 #include "../include/cpu.hpp"
 
 #include <bitset>
+#include <chrono>
 #include <fstream>
 #include <iostream>
+#include <thread>
 
 cpu::cpu(const std::string& filePath) {
     path = filePath;
@@ -18,6 +20,7 @@ void cpu::instructionCycle() {
     const uint16_t opcode = fetch();
     const std::array<uint8_t, 4> nibbles = decode(opcode);
     execute(nibbles);
+    std::this_thread::sleep_for(std::chrono::microseconds(1428));
 }
 
 void cpu::loadProgram() {
@@ -87,22 +90,30 @@ void cpu::execute(const std::array<uint8_t, 4> nibbles) {
         case 0x0:
             switch (nibbles[3]) {
                 case 0x0: clearScreen();
-                break;
+                    break;
             default: ;
             }
             break;
-        case 0x1: jump(nibbles[1] << 8 | nibbles[2] << 4 | nibbles[3]);
+        case 0x1: jump(assembleNibbles(nibbles[1], nibbles[2], nibbles[3]));
             break;
-        case 0x6: loadImmediate(vRegs[nibbles[1]], nibbles[2] << 4 | nibbles[3]);
+        case 0x6: loadImmediate(vRegs[nibbles[1]], assembleNibbles(nibbles[2], nibbles[3]));
             break;
-        case 0x7: add(vRegs[nibbles[1]], nibbles[2] << 4 | nibbles[3]);
+        case 0x7: add(vRegs[nibbles[1]], assembleNibbles(nibbles[2], nibbles[3]));
             break;
-        case 0xA: loadImmediate(nibbles[1] << 8 | nibbles[2] << 4 | nibbles[3]);
+        case 0xA: loadImmediate(assembleNibbles(nibbles[1], nibbles[2], nibbles[3]));
             break;
         case 0xD: drawScreen(vRegs[nibbles[1]], vRegs[nibbles[2]], nibbles[3]);
             break;
         default: ;
     }
+}
+
+uint8_t cpu::assembleNibbles(const uint8_t nibble1, const uint8_t nibble2) {
+    return nibble1 << 4 | nibble2;
+}
+
+uint16_t cpu::assembleNibbles(const uint8_t nibble1, const uint8_t nibble2, const uint8_t nibble3) {
+    return nibble1 << 8 | nibble2 << 4 | nibble3;
 }
 
 /* Loads */

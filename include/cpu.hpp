@@ -7,6 +7,7 @@
 #include <array>
 #include <cstdint>
 #include <string>
+#include <bits/chrono.h>
 
 using DisplayArray = std::array<uint8_t, 64 * 32>;
 
@@ -23,13 +24,14 @@ private:
     uint16_t SP = 0;
     std::array<uint8_t, 64 * 32> display = {};
 
-    int instructionCounter = 0;
     std::string path;
     void loadProgram();
     void loadFont();
     uint16_t fetch();
     std::array<uint8_t, 4> decode(uint16_t opcode);
     void execute(std::array<uint8_t, 4> nibbles);
+    static uint8_t assembleNibbles(uint8_t nibble1, uint8_t nibble2);
+    static uint16_t assembleNibbles(uint8_t nibble1, uint8_t nibble2, uint8_t nibble3);
 
 public:
     explicit cpu(const std::string& filePath);
@@ -50,6 +52,6 @@ public:
     // Jumps
     void jump(uint16_t address, uint8_t offset = 0);
 
-    // arithmetic
+    // Arithmetic
     static void add(uint8_t& reg, uint8_t byte);
 };
