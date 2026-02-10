@@ -202,3 +202,19 @@ void cpu::jump(const uint16_t address, const uint8_t offset) {
 void cpu::add(uint8_t &reg, const uint8_t byte) {
     reg += byte;
 }
+
+// 8XY4
+void cpu::add(uint8_t &regX, const uint8_t &regY) {
+    if (const uint16_t temp  = regX + regY; temp > 0xFF) {
+        vRegs[0xF] = 0x1;
+    }
+    regX += regY;
+}
+
+// FX1E
+void cpu::add(uint8_t &regX) {
+    if (const uint16_t temp = I + regX; temp > 0x0FFF) {
+        vRegs[0xF] = 0x1;
+    }
+    I += regX;
+}
