@@ -144,19 +144,20 @@ void cpu::loadSprite(const uint8_t &regX) {
 // FX55, FX65
 // Store V0 - Vx starting at register I if flag is set
 // Otherwise read V0 - Vx from memory starting at I
-void cpu::loadStoreIndex(uint8_t regX, bool storeFlag) {
+void cpu::loadStoreIndex(const uint8_t regX, const bool storeFlag) {
     uint8_t reg = 0;
+    uint16_t tempIdx = I;
     if (storeFlag) {
         while (reg <= regX) {
-            ram[I] = vRegs[reg];
-            I++;
+            ram[tempIdx] = vRegs[reg];
+            tempIdx++;
             reg++;
         }
     }
     else {
         while (reg <= regX) {
-            vRegs[reg] = ram[I];
-            I++;
+            vRegs[reg] = ram[tempIdx];
+            tempIdx++;
             reg++;
         }
     }
