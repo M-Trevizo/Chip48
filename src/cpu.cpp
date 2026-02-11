@@ -130,8 +130,8 @@ uint16_t cpu::assembleNibbles(const uint8_t nibble1, const uint8_t nibble2, cons
 
 // 00EE
 void cpu::ret() {
-    PC = stack[SP];
     SP--;
+    PC = stack[SP];
 }
 
 // 2NNN
