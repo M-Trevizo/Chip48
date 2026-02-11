@@ -124,9 +124,24 @@ void cpu::execute(const std::array<uint8_t, 4> nibbles) {
                 default: ;
             }
             break;
+        case 0x9: skipNotEq(vRegs[nibbles[1]], vRegs[nibbles[2]]);
+            break;
         case 0xA: loadImmediate(assembleNibbles(nibbles[1], nibbles[2], nibbles[3]));
             break;
+        case 0xB: jump(assembleNibbles(nibbles[1], nibbles[2], nibbles[3]), vRegs[0x0]);
+            break;
         case 0xD: drawScreen(vRegs[nibbles[1]], vRegs[nibbles[2]], nibbles[3]);
+            break;
+        case 0xF:
+            switch (assembleNibbles(nibbles[2], nibbles[3])) {
+                case 0x07: loadRegister(vRegs[nibbles[1]], DT);
+                    break;
+                case 0x15: loadRegister(DT, vRegs[nibbles[1]]);
+                    break;
+                case 0x18: loadRegister(ST, vRegs[nibbles[1]]);
+                    break;
+                default: ;
+            }
             break;
         default: ;
     }
