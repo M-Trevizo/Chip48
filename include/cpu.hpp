@@ -39,6 +39,10 @@ public:
     void instructionCycle();
     DisplayArray getDisplay() const { return display; }
 
+    // Subroutines
+    void ret();
+    void call(const uint16_t &address);
+
     // Loads
     static void loadImmediate(uint8_t &reg, uint8_t byte);
     void loadImmediate(uint16_t address);

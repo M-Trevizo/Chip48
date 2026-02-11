@@ -116,6 +116,21 @@ uint16_t cpu::assembleNibbles(const uint8_t nibble1, const uint8_t nibble2, cons
     return nibble1 << 8 | nibble2 << 4 | nibble3;
 }
 
+/* Subroutines */
+
+// 00EE
+void cpu::ret() {
+    PC = stack[SP];
+    SP--;
+}
+
+// 2NNN
+void cpu::call(const uint16_t &address) {
+    stack[SP] = PC;
+    SP++;
+    PC = address;
+}
+
 /* Loads */
 
 // 6XNN
