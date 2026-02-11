@@ -108,7 +108,21 @@ void cpu::execute(const std::array<uint8_t, 4> nibbles) {
             break;
         case 0x6: loadImmediate(vRegs[nibbles[1]], assembleNibbles(nibbles[2], nibbles[3]));
             break;
-        case 0x7: add(vRegs[nibbles[1]], assembleNibbles(nibbles[2], nibbles[3]));
+        case 0x7: addImmediate(vRegs[nibbles[1]], assembleNibbles(nibbles[2], nibbles[3]));
+            break;
+        case 0x8:
+            switch (nibbles[3]) {
+                case 0x0: loadRegister(vRegs[nibbles[1]], vRegs[nibbles[2]]);
+                    break;
+                case 0x1: bitOr(vRegs[nibbles[1]], vRegs[nibbles[2]]);
+                    break;
+                case 0x2: bitAnd(vRegs[nibbles[1]], vRegs[nibbles[2]]);
+                    break;
+                case 0x3: bitXor(vRegs[nibbles[1]], vRegs[nibbles[2]]);
+                    break;
+                case 0x4: add(vRegs[nibbles[1]], vRegs[nibbles[2]]);
+                default: ;
+            }
             break;
         case 0xA: loadImmediate(assembleNibbles(nibbles[1], nibbles[2], nibbles[3]));
             break;
@@ -269,4 +283,21 @@ void cpu::add(uint8_t &regX) {
         vRegs[0xF] = 0x1;
     }
     I += regX;
+}
+
+/* Bitwise Operations */
+
+// 8XY1
+void cpu::bitOr(uint8_t &regX, const uint8_t &regY) {
+    regX = regX | regY;
+}
+
+// 8XY2
+void cpu::bitAnd(uint8_t &regX, const uint8_t &regY) {
+    regX = regX & regY;
+}
+
+// 8XY3
+void cpu::bitXor(uint8_t &regX, const uint8_t &regY) {
+    regX = regX ^ regY;
 }

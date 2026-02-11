@@ -67,4 +67,9 @@ public:
     static void addImmediate(uint8_t &reg, uint8_t byte);
     void add(uint8_t &regX, const uint8_t &regY);
     void add(uint8_t &regX);
+
+    // Bitwise Operations
+    void bitOr(uint8_t &regX, const uint8_t &regY);
+    void bitAnd(uint8_t &regX, const uint8_t &regY);
+    void bitXor(uint8_t &regX, const uint8_t &regY);
 };
