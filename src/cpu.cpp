@@ -195,11 +195,38 @@ void cpu::jump(const uint16_t address, const uint8_t offset) {
     PC = address + offset;
 }
 
+/* Skips */
+
+// 3XNN
+void cpu::skipEqImmediate(const uint8_t &regX, const uint8_t byte) {
+    if (regX == byte) {
+        PC += 2;
+    }
+}
+
+void cpu::skipEq(const uint8_t &regX, const uint8_t &regY) {
+    if (regX == regY) {
+        PC += 2;
+    }
+}
+
+void cpu::skipNotEqImmediate(const uint8_t &regX, const uint8_t byte) {
+    if (regX != byte) {
+        PC += 2;
+    }
+}
+
+void cpu::skipNotEq(const uint8_t &regX, const uint8_t &regY) {
+    if (regX != regY) {
+        PC += 2;
+    }
+}
+
 
 /* Arithmetic */
 
 // 7XNN
-void cpu::add(uint8_t &reg, const uint8_t byte) {
+void cpu::addImmediate(uint8_t &reg, const uint8_t byte) {
     reg += byte;
 }
 

@@ -53,8 +53,14 @@ public:
     // Jumps
     void jump(uint16_t address, uint8_t offset = 0);
 
+    // Skips
+    void skipEqImmediate(const uint8_t &regX, uint8_t byte);
+    void skipEq(const uint8_t &regX, const uint8_t &regY);
+    void skipNotEqImmediate(const uint8_t &regX, uint8_t byte);
+    void skipNotEq(const uint8_t &regX, const uint8_t &regY);
+
     // Arithmetic
-    static void add(uint8_t &reg, uint8_t byte);
+    static void addImmediate(uint8_t &reg, uint8_t byte);
     void add(uint8_t &regX, const uint8_t &regY);
     void add(uint8_t &regX);
 };
