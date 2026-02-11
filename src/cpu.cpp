@@ -91,10 +91,20 @@ void cpu::execute(const std::array<uint8_t, 4> nibbles) {
             switch (nibbles[3]) {
                 case 0x0: clearScreen();
                     break;
+                case 0xE: ret();
+                    break;
             default: ;
             }
             break;
         case 0x1: jump(assembleNibbles(nibbles[1], nibbles[2], nibbles[3]));
+            break;
+        case 0x2: call(assembleNibbles(nibbles[1], nibbles[2], nibbles[3]));
+            break;
+        case 0x3: skipEqImmediate(vRegs[nibbles[1]], assembleNibbles(nibbles[2], nibbles[3]));
+            break;
+        case 0x4: skipNotEqImmediate(vRegs[nibbles[1]], assembleNibbles(nibbles[2], nibbles[3]));
+            break;
+        case 0x5: skipEq(vRegs[nibbles[1]], vRegs[nibbles[2]]);
             break;
         case 0x6: loadImmediate(vRegs[nibbles[1]], assembleNibbles(nibbles[2], nibbles[3]));
             break;
