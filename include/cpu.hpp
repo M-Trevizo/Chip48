@@ -74,4 +74,6 @@ public:
     void bitOr(uint8_t &regX, const uint8_t &regY);
     void bitAnd(uint8_t &regX, const uint8_t &regY);
     void bitXor(uint8_t &regX, const uint8_t &regY);
+    void shr(uint8_t &regX, const uint8_t &regY, bool setXtoY);
+    void shl(uint8_t &regX, const uint8_t &regY, bool setXtoY);
 };

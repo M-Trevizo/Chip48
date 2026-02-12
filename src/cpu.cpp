@@ -335,3 +335,23 @@ void cpu::bitAnd(uint8_t &regX, const uint8_t &regY) {
 void cpu::bitXor(uint8_t &regX, const uint8_t &regY) {
     regX = regX ^ regY;
 }
+
+// 8XY6
+void cpu::shr(uint8_t &regX, const uint8_t &regY, bool setXtoY) {
+    if (setXtoY) {
+        regX = regY;
+    }
+    const uint8_t lsb = regX & 0x01;
+    vRegs[0xF] = lsb;
+    regX >>= 1;
+}
+
+// 8XYE
+void cpu::shl(uint8_t &regX, const uint8_t &regY, bool setXtoY) {
+    if (setXtoY) {
+        regX = regY;
+    }
+    const uint8_t msb = (regX & 0x80) >> 7;
+    vRegs[0xF] = msb;
+    regX <<= 1;
+}
