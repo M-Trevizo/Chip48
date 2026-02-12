@@ -93,7 +93,7 @@ void cpu::execute(const std::array<uint8_t, 4> nibbles) {
                     break;
                 case 0xE: ret();
                     break;
-            default: ;
+                default: ;
             }
             break;
         case 0x1: jump(assembleNibbles(nibbles[1], nibbles[2], nibbles[3]));
@@ -121,6 +121,7 @@ void cpu::execute(const std::array<uint8_t, 4> nibbles) {
                 case 0x3: bitXor(vRegs[nibbles[1]], vRegs[nibbles[2]]);
                     break;
                 case 0x4: add(vRegs[nibbles[1]], vRegs[nibbles[2]]);
+                    break;
                 default: ;
             }
             break;
@@ -139,6 +140,10 @@ void cpu::execute(const std::array<uint8_t, 4> nibbles) {
                 case 0x15: loadRegister(DT, vRegs[nibbles[1]]);
                     break;
                 case 0x18: loadRegister(ST, vRegs[nibbles[1]]);
+                    break;
+                case 0x55: loadStoreIndex(vRegs[nibbles[1]], true);
+                    break;
+                case 0x65: loadStoreIndex(vRegs[nibbles[1]], false);
                     break;
                 default: ;
             }
@@ -298,6 +303,20 @@ void cpu::add(uint8_t &regX) {
         vRegs[0xF] = 0x1;
     }
     I += regX;
+}
+
+void cpu::sub(uint8_t &regX, const uint8_t &regY) {
+    if (regX > regY) {
+        vRegs[0xF] = 0x1;
+    }
+    regX -= regY;
+}
+
+void cpu::subn(uint8_t &regX, const uint8_t &regY) {
+    if (regY > regX) {
+        vRegs[0xF] = 0x1;
+    }
+    regX = regY - regX;
 }
 
 /* Bitwise Operations */
