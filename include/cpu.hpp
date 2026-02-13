@@ -53,13 +53,6 @@ private:
     static uint16_t assembleNibbles(uint8_t nibble1, uint8_t nibble2, uint8_t nibble3);
     void decrementTimers();
 
-public:
-    explicit cpu(const std::string& filePath);
-
-    void instructionCycle();
-    DisplayArray getDisplay() const { return display; }
-    void setKey(uint8_t keyValue, bool isPressed);
-
     // Subroutines
     void ret();
     void call(const uint16_t &address);
@@ -102,4 +95,11 @@ public:
     void bitXor(uint8_t &regX, const uint8_t &regY);
     void shr(uint8_t &regX, const uint8_t &regY, bool setXtoY);
     void shl(uint8_t &regX, const uint8_t &regY, bool setXtoY);
+
+public:
+    explicit cpu(const std::string& filePath);
+
+    void instructionCycle();
+    DisplayArray getDisplay() const { return display; }
+    void setKey(uint8_t keyValue, bool isPressed);
 };
