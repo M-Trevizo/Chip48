@@ -20,6 +20,7 @@ void cpu::instructionCycle() {
     const uint16_t opcode = fetch();
     const std::array<uint8_t, 4> nibbles = decode(opcode);
     execute(nibbles);
+    decrementTimers();
     std::this_thread::sleep_for(std::chrono::microseconds(1428));
 }
 
@@ -176,6 +177,16 @@ uint16_t cpu::assembleNibbles(const uint8_t nibble1, const uint8_t nibble2, cons
     return nibble1 << 8 | nibble2 << 4 | nibble3;
 }
 
+void cpu::decrementTimers() {
+    if (DT > 0) {
+        DT--;
+    }
+
+    if (ST > 0) {
+        ST--;
+    }
+}
+
 void cpu::setKey(const uint8_t keyValue, const bool isPressed) {
     keyMap[keyValue] = isPressed;
 }
@@ -244,15 +255,18 @@ void cpu::loadStoreIndex(const uint8_t regX, const bool storeFlag) {
 
 // FX0A
 void cpu::loadKey(uint8_t &regX) {
-    bool isWaiting = true;
-    while (isWaiting) {
-        for (const auto& [key, isPressed] : keyMap) {
-            if (isPressed) {
-                regX = key;
-                isWaiting = false;
-            }
+    bool shouldRepeat = true;
+    for (const auto& [key, isPressed] : keyMap) {
+        if (isPressed) {
+            regX = key;
+            shouldRepeat = false;
         }
     }
+
+    if (shouldRepeat) {
+        PC -= 2;
+    }
+
 }
 
 // FX33

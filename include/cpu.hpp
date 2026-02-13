@@ -51,6 +51,7 @@ private:
     void execute(std::array<uint8_t, 4> nibbles);
     static uint8_t assembleNibbles(uint8_t nibble1, uint8_t nibble2);
     static uint16_t assembleNibbles(uint8_t nibble1, uint8_t nibble2, uint8_t nibble3);
+    void decrementTimers();
 
 public:
     explicit cpu(const std::string& filePath);
@@ -84,6 +85,8 @@ public:
     void skipEq(const uint8_t &regX, const uint8_t &regY);
     void skipNotEqImmediate(const uint8_t &regX, uint8_t byte);
     void skipNotEq(const uint8_t &regX, const uint8_t &regY);
+    void skipPressed();
+    void skipNotPressed();
 
     // Arithmetic
     static void addImmediate(uint8_t &reg, uint8_t byte);
