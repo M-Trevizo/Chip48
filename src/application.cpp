@@ -6,7 +6,6 @@
 
 #include <iostream>
 #include <ostream>
-#include <stdexcept>
 
 #include "SDL3/SDL_init.h"
 #include "SDL3/SDL_log.h"
@@ -88,13 +87,15 @@ void application::clearSDLPoints() {
 }
 
 void application::handleKeyDown(const SDL_KeyboardEvent &event) {
-    const SDL_Scancode scancode = event.scancode;
-    std::cout << "Scancode: " << std::hex << scancode << std::endl;
-    const uint8_t cpuKey = translateScancode(scancode);
+    // const SDL_Scancode scancode = event.scancode;
+    // std::cout << "Key Down Scancode: " << std::hex << scancode << std::endl;
+    const uint8_t cpuKey = translateScancode(event.scancode);
     cpu.setKey(cpuKey, true);
 }
 
 void application::handleKeyUp(const SDL_KeyboardEvent &event) {
+    // const SDL_Scancode scancode = event.scancode;
+    // std::cout << "Key Up Scancode: " << std::hex << scancode << std::endl;
     const uint8_t cpuKey = translateScancode(event.scancode);
     cpu.setKey(cpuKey, false);
 }
