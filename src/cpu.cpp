@@ -321,20 +321,37 @@ void cpu::skipEqImmediate(const uint8_t &regX, const uint8_t byte) {
     }
 }
 
+// 5XY0
 void cpu::skipEq(const uint8_t &regX, const uint8_t &regY) {
     if (regX == regY) {
         PC += 2;
     }
 }
 
+// 4XNN
 void cpu::skipNotEqImmediate(const uint8_t &regX, const uint8_t byte) {
     if (regX != byte) {
         PC += 2;
     }
 }
 
+// 9XY0
 void cpu::skipNotEq(const uint8_t &regX, const uint8_t &regY) {
     if (regX != regY) {
+        PC += 2;
+    }
+}
+
+// EX9E
+void cpu::skipPressed(uint8_t regX) {
+    if (keyMap[regX]) {
+        PC += 2;
+    }
+}
+
+// EXA1
+void cpu::skipNotPressed(uint8_t regX) {
+    if (!keyMap[regX]) {
         PC += 2;
     }
 }

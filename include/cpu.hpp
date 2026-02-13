@@ -85,8 +85,8 @@ public:
     void skipEq(const uint8_t &regX, const uint8_t &regY);
     void skipNotEqImmediate(const uint8_t &regX, uint8_t byte);
     void skipNotEq(const uint8_t &regX, const uint8_t &regY);
-    void skipPressed();
-    void skipNotPressed();
+    void skipPressed(uint8_t regX);
+    void skipNotPressed(uint8_t regX);
 
     // Arithmetic
     static void addImmediate(uint8_t &reg, uint8_t byte);
@@ -94,6 +94,7 @@ public:
     void add(uint8_t &regX);
     void sub(uint8_t &regX, const uint8_t &regY);
     void subn(uint8_t &regX, const uint8_t &regY);
+    void rnd(uint8_t &regX, uint8_t byte);
 
     // Bitwise Operations
     void bitOr(uint8_t &regX, const uint8_t &regY);
