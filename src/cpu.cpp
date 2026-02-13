@@ -122,6 +122,14 @@ void cpu::execute(const std::array<uint8_t, 4> nibbles) {
                     break;
                 case 0x4: add(vRegs[nibbles[1]], vRegs[nibbles[2]]);
                     break;
+                case 0x5: sub(vRegs[nibbles[1]], vRegs[nibbles[2]]);
+                    break;
+                case 0x6: shr(vRegs[nibbles[1]], vRegs[nibbles[2]], false);
+                    break;
+                case 0x7: subn(vRegs[nibbles[1]], vRegs[nibbles[2]]);
+                    break;
+                case 0xE: shl(vRegs[nibbles[1]], vRegs[nibbles[2]], false);
+                    break;
                 default: ;
             }
             break;
@@ -158,6 +166,10 @@ uint8_t cpu::assembleNibbles(const uint8_t nibble1, const uint8_t nibble2) {
 
 uint16_t cpu::assembleNibbles(const uint8_t nibble1, const uint8_t nibble2, const uint8_t nibble3) {
     return nibble1 << 8 | nibble2 << 4 | nibble3;
+}
+
+void cpu::setKey(const uint8_t keyValue, const bool isPressed) {
+    keyMap[keyValue] = isPressed;
 }
 
 /* Subroutines */
@@ -218,6 +230,19 @@ void cpu::loadStoreIndex(const uint8_t regX, const bool storeFlag) {
             vRegs[reg] = ram[tempIdx];
             tempIdx++;
             reg++;
+        }
+    }
+}
+
+// FX0A
+void cpu::loadKey(uint8_t &regX) {
+    bool isWaiting = true;
+    while (isWaiting) {
+        for (const auto& [key, isPressed] : keyMap) {
+            if (isPressed) {
+                regX = key;
+                isWaiting = false;
+            }
         }
     }
 }
@@ -305,6 +330,7 @@ void cpu::add(uint8_t &regX) {
     I += regX;
 }
 
+// 8XY5
 void cpu::sub(uint8_t &regX, const uint8_t &regY) {
     if (regX > regY) {
         vRegs[0xF] = 0x1;
@@ -312,6 +338,7 @@ void cpu::sub(uint8_t &regX, const uint8_t &regY) {
     regX -= regY;
 }
 
+// 8XY7
 void cpu::subn(uint8_t &regX, const uint8_t &regY) {
     if (regY > regX) {
         vRegs[0xF] = 0x1;

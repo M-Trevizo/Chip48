@@ -6,6 +6,7 @@
 
 #include <array>
 #include <cstdint>
+#include <map>
 #include <string>
 #include <bits/chrono.h>
 
@@ -23,6 +24,24 @@ private:
     uint16_t PC = 0x200;
     uint16_t SP = 0;
     std::array<uint8_t, 64 * 32> display = {};
+    std::map<uint8_t, bool> keyMap = {
+        { 0x01, false },
+        { 0x02, false },
+        { 0x03, false },
+        { 0x0C, false },
+        { 0x04, false },
+        { 0x05, false },
+        { 0x06, false },
+        { 0x0D, false },
+        { 0x07, false },
+        { 0x08, false },
+        { 0x09, false },
+        { 0x0E, false },
+        { 0x0A, false },
+        { 0x00, false },
+        { 0x0B, false },
+        { 0x0F, false },
+    };
 
     std::string path;
     void loadProgram();
@@ -38,6 +57,7 @@ public:
 
     void instructionCycle();
     DisplayArray getDisplay() const { return display; }
+    void setKey(uint8_t keyValue, bool isPressed);
 
     // Subroutines
     void ret();
@@ -49,6 +69,7 @@ public:
     static void loadRegister(uint8_t &regX, const uint8_t &regY);
     void loadSprite(const uint8_t &regX);
     void loadStoreIndex(uint8_t regX, bool storeFlag);
+    void loadKey(uint8_t &regX);
 
     // Display
     void clearScreen();
