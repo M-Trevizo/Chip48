@@ -70,6 +70,7 @@ public:
     void loadSprite(const uint8_t &regX);
     void loadStoreIndex(uint8_t regX, bool storeFlag);
     void loadKey(uint8_t &regX);
+    void loadBCD(const uint8_t &regX);
 
     // Display
     void clearScreen();

@@ -145,13 +145,21 @@ void cpu::execute(const std::array<uint8_t, 4> nibbles) {
             switch (assembleNibbles(nibbles[2], nibbles[3])) {
                 case 0x07: loadRegister(vRegs[nibbles[1]], DT);
                     break;
+                case 0x0A: loadKey(vRegs[nibbles[1]]);
+                    break;
                 case 0x15: loadRegister(DT, vRegs[nibbles[1]]);
                     break;
                 case 0x18: loadRegister(ST, vRegs[nibbles[1]]);
                     break;
-                case 0x55: loadStoreIndex(vRegs[nibbles[1]], true);
+                case 0x1E: add(vRegs[nibbles[1]]);
                     break;
-                case 0x65: loadStoreIndex(vRegs[nibbles[1]], false);
+                case 0x29: loadSprite(vRegs[nibbles[1]]);
+                    break;
+                case 0x33: loadBCD(vRegs[nibbles[1]]);
+                    break;
+                case 0x55: loadStoreIndex(nibbles[1], true);
+                    break;
+                case 0x65: loadStoreIndex(nibbles[1], false);
                     break;
                 default: ;
             }
@@ -245,6 +253,17 @@ void cpu::loadKey(uint8_t &regX) {
             }
         }
     }
+}
+
+// FX33
+void cpu::loadBCD(const uint8_t &regX) {
+    const uint8_t ones = regX % 10;
+    const uint8_t tens = (regX % 100) / 10;
+    const uint8_t hundreds = regX / 100;
+
+    ram[I] = hundreds;
+    ram[I + 1] = tens;
+    ram[I + 2] = ones;
 }
 
 /* Display */
