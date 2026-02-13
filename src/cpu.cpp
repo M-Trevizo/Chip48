@@ -140,7 +140,18 @@ void cpu::execute(const std::array<uint8_t, 4> nibbles) {
             break;
         case 0xB: jump(assembleNibbles(nibbles[1], nibbles[2], nibbles[3]), vRegs[0x0]);
             break;
+        case 0xC: rnd(vRegs[nibbles[1]], assembleNibbles(nibbles[2], nibbles[3]));
+            break;
         case 0xD: drawScreen(vRegs[nibbles[1]], vRegs[nibbles[2]], nibbles[3]);
+            break;
+        case 0xE:
+            switch (assembleNibbles(nibbles[2], nibbles[3])) {
+                case 0x9E: skipPressed(nibbles[1]);
+                    break;
+                case 0xA1: skipNotPressed(nibbles[1]);
+                    break;
+                default: ;
+            }
             break;
         case 0xF:
             switch (assembleNibbles(nibbles[2], nibbles[3])) {
@@ -394,6 +405,11 @@ void cpu::subn(uint8_t &regX, const uint8_t &regY) {
         vRegs[0xF] = 0x1;
     }
     regX = regY - regX;
+}
+
+void cpu::rnd(uint8_t &regX, const uint8_t byte) {
+    const uint8_t randomByte = std::rand() % 0x100;
+    regX = randomByte & byte;
 }
 
 /* Bitwise Operations */
