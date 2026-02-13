@@ -146,9 +146,9 @@ void cpu::execute(const std::array<uint8_t, 4> nibbles) {
             break;
         case 0xE:
             switch (assembleNibbles(nibbles[2], nibbles[3])) {
-                case 0x9E: skipPressed(nibbles[1]);
+                case 0x9E: skipPressed(vRegs[nibbles[1]]);
                     break;
-                case 0xA1: skipNotPressed(nibbles[1]);
+                case 0xA1: skipNotPressed(vRegs[nibbles[1]]);
                     break;
                 default: ;
             }
@@ -238,7 +238,7 @@ void cpu::loadRegister(uint8_t &regX, const uint8_t &regY) {
 void cpu::loadSprite(const uint8_t &regX) {
     constexpr uint8_t spriteStart = 0x50;
     constexpr uint8_t spriteWidth = 5;
-    const uint8_t offset = regX * spriteWidth;
+    const uint8_t offset = (regX & 0x0F) * spriteWidth;
     I = spriteStart + offset;
 }
 
@@ -308,7 +308,7 @@ void cpu::drawScreen(const uint8_t& regX, const uint8_t& regY, const uint8_t num
         std::bitset<8> byte = ram[idx];
         const int offset = y * 64;
         for (int i = byte.size() - 1; i >= 0; i--) {
-            display[x + offset] = static_cast<uint8_t>(byte[i]);
+            display[x + offset] ^= static_cast<uint8_t>(byte[i]);
             x++;
         }
         x = regX % 64;
@@ -354,15 +354,15 @@ void cpu::skipNotEq(const uint8_t &regX, const uint8_t &regY) {
 }
 
 // EX9E
-void cpu::skipPressed(uint8_t regX) {
-    if (keyMap[regX]) {
+void cpu::skipPressed(const uint8_t &regX) {
+    if (keyMap[regX & 0x0F]) {
         PC += 2;
     }
 }
 
 // EXA1
-void cpu::skipNotPressed(uint8_t regX) {
-    if (!keyMap[regX]) {
+void cpu::skipNotPressed(const uint8_t &regX) {
+    if (!keyMap[regX & 0x0F]) {
         PC += 2;
     }
 }
