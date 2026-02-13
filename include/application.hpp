@@ -27,6 +27,9 @@ private:
     void clear();
     void createSDLPoints(const DisplayArray& display);
     void clearSDLPoints();
+    void handleKeyDown(const SDL_KeyboardEvent& event);
+    void handleKeyUp(const SDL_KeyboardEvent& event);
+    uint8_t translateScancode(const SDL_Scancode& scancode);
 
 public:
     explicit application(const std::string& filePath);

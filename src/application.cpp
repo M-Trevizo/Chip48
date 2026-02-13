@@ -4,6 +4,8 @@
 
 #include "../include/application.hpp"
 
+#include <iostream>
+#include <ostream>
 #include <stdexcept>
 
 #include "SDL3/SDL_init.h"
@@ -41,7 +43,11 @@ void application::startLoop() {
         while (SDL_PollEvent(&event)) {
             switch (event.type) {
                 case SDL_EVENT_QUIT: isRunning = false;
-                break;
+                    break;
+                case SDL_EVENT_KEY_DOWN: handleKeyDown(event.key);
+                    break;
+                case SDL_EVENT_KEY_UP: handleKeyUp(event.key);
+                    break;
                 default: ;
             }
         }
@@ -80,3 +86,58 @@ void application::createSDLPoints(const DisplayArray &display) {
 void application::clearSDLPoints() {
     points.clear();
 }
+
+void application::handleKeyDown(const SDL_KeyboardEvent &event) {
+    const SDL_Scancode scancode = event.scancode;
+    std::cout << "Scancode: " << std::hex << scancode << std::endl;
+    const uint8_t cpuKey = translateScancode(scancode);
+    cpu.setKey(cpuKey, true);
+}
+
+void application::handleKeyUp(const SDL_KeyboardEvent &event) {
+    const uint8_t cpuKey = translateScancode(event.scancode);
+    cpu.setKey(cpuKey, false);
+}
+
+uint8_t application::translateScancode(const SDL_Scancode &scancode) {
+    uint8_t cpuKey;
+    switch (scancode) {
+        case SDL_SCANCODE_1: cpuKey = 0x01;
+            break;
+        case SDL_SCANCODE_2: cpuKey = 0x02;
+            break;
+        case SDL_SCANCODE_3: cpuKey = 0x03;
+            break;
+        case SDL_SCANCODE_4: cpuKey = 0x0C;
+            break;
+        case SDL_SCANCODE_Q: cpuKey = 0x04;
+            break;
+        case SDL_SCANCODE_W: cpuKey = 0x05;
+            break;
+        case SDL_SCANCODE_E: cpuKey = 0x06;
+            break;
+        case SDL_SCANCODE_R: cpuKey = 0x0D;
+            break;
+        case SDL_SCANCODE_A: cpuKey = 0x07;
+            break;
+        case SDL_SCANCODE_S: cpuKey = 0x08;
+            break;
+        case SDL_SCANCODE_D: cpuKey = 0x09;
+            break;
+        case SDL_SCANCODE_F: cpuKey = 0x0E;
+            break;
+        case SDL_SCANCODE_Z: cpuKey = 0x0A;
+            break;
+        case SDL_SCANCODE_X: cpuKey = 0x00;
+            break;
+        case SDL_SCANCODE_C: cpuKey = 0x0B;
+            break;
+        case SDL_SCANCODE_V: cpuKey = 0x0F;
+            break;
+        default:
+            cpuKey = 0xFF;
+            std::cout << "Scancode: " << std::hex << scancode << " not mapped." << std::dec << std::endl;
+    }
+    return cpuKey;
+}
+
