@@ -304,11 +304,20 @@ void cpu::clearScreen() {
 void cpu::drawScreen(const uint8_t& regX, const uint8_t& regY, const uint8_t numBytes) {
     int x = regX % 64;
     int y = regY % 32;
+    vRegs[0xF] = 0x0;
     for (int idx = I; idx < numBytes + I; idx++) {
         std::bitset<8> byte = ram[idx];
         const int offset = y * 64;
         for (int i = byte.size() - 1; i >= 0; i--) {
-            display[x + offset] ^= static_cast<uint8_t>(byte[i]);
+            uint8_t *displayPixel = &display[x + offset];
+            uint8_t spritePixel = byte[i];
+            if (*displayPixel == 0x1 && spritePixel == 0x1) {
+                *displayPixel ^= spritePixel;
+                vRegs[0xF] = 0x1;
+            }
+            else {
+                *displayPixel = spritePixel;
+            }
             x++;
         }
         x = regX % 64;
@@ -393,16 +402,22 @@ void cpu::add(uint8_t &regX) {
 
 // 8XY5
 void cpu::sub(uint8_t &regX, const uint8_t &regY) {
-    if (regX > regY) {
+    if (regX >= regY) {
         vRegs[0xF] = 0x1;
+    }
+    else {
+        vRegs[0xF] = 0x0;
     }
     regX -= regY;
 }
 
 // 8XY7
 void cpu::subn(uint8_t &regX, const uint8_t &regY) {
-    if (regY > regX) {
+    if (regY >= regX) {
         vRegs[0xF] = 0x1;
+    }
+    else {
+        vRegs[0xF] = 0x0;
     }
     regX = regY - regX;
 }
