@@ -316,7 +316,7 @@ void cpu::drawScreen(const uint8_t& regX, const uint8_t& regY, const uint8_t num
                 vRegs[0xF] = 0x1;
             }
             else {
-                *displayPixel = spritePixel;
+                *displayPixel |= spritePixel;
             }
             x++;
         }
