@@ -101,5 +101,6 @@ public:
 
     void instructionCycle();
     DisplayArray getDisplay() const { return display; }
+    uint8_t getSoundTimer() const { return DT; }
     void setKey(uint8_t keyValue, bool isPressed);
 };
