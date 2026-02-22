@@ -25,6 +25,7 @@ application::application(const std::string& filePath): cpu(filePath) {
         return;
     }
 
+    initAudioStream();
     isRunning = true;
     startLoop();
 }
@@ -33,6 +34,42 @@ application::~application() {
     SDL_DestroyWindow(window);
     SDL_DestroyRenderer(renderer);
     SDL_Quit();
+}
+
+void application::initAudioStream() {
+    constexpr SDL_AudioSpec srcSpec = {
+        .format = SDL_AUDIO_F32,
+        .channels = 1,
+        .freq = 8000
+    };
+    audioStream = SDL_OpenAudioDeviceStream(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK, &srcSpec, nullptr, nullptr);
+}
+
+void application::bufferAudio() {
+    constexpr int minAudio = (8000 * sizeof(float)) /  2;
+    if (SDL_GetAudioStreamQueued(audioStream) < minAudio) {
+        float samples[512];
+        for (float & sample : samples) {
+            const int freq = 440;
+            const float phase = currentAudioSample * freq / 8000.0f;
+            sample = SDL_sinf(phase * 2 * SDL_PI_F);
+            currentAudioSample++;
+        }
+        currentAudioSample %= 8000;
+        SDL_PutAudioStreamData(audioStream, samples, sizeof (samples));
+    }
+}
+
+void application::playAudio() {
+    uint8_t st = cpu.getSoundTimer();
+    if (st > 0) {
+        // play the audio
+        SDL_ResumeAudioStreamDevice(audioStream);
+    }
+    else {
+        // pause the audio
+        SDL_PauseAudioStreamDevice(audioStream);
+    }
 }
 
 void application::startLoop() {
@@ -50,10 +87,11 @@ void application::startLoop() {
                 default: ;
             }
         }
-
+        bufferAudio();
         cpu.instructionCycle();
         clear();
         draw();
+        playAudio();
     }
 }
 

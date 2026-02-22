@@ -20,8 +20,13 @@ private:
     SDL_Window *window = nullptr;
     SDL_Renderer *renderer = nullptr;
     std::vector<SDL_FPoint> points = {};
+    SDL_AudioStream *audioStream = nullptr;
+    int currentAudioSample = 0;
     cpu cpu;
 
+    void initAudioStream();
+    void bufferAudio();
+    void playAudio();
     void startLoop();
     void draw();
     void clear();
@@ -30,6 +35,7 @@ private:
     void handleKeyDown(const SDL_KeyboardEvent& event);
     void handleKeyUp(const SDL_KeyboardEvent& event);
     uint8_t translateScancode(const SDL_Scancode& scancode);
+
 
 public:
     explicit application(const std::string& filePath);
