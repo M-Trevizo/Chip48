@@ -45,12 +45,13 @@ void application::initAudioStream() {
     audioStream = SDL_OpenAudioDeviceStream(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK, &srcSpec, nullptr, nullptr);
 }
 
+// Generate samples for a sine wave and put them into the audio stream
 void application::bufferAudio() {
     constexpr int minAudio = (8000 * sizeof(float)) /  2;
     if (SDL_GetAudioStreamQueued(audioStream) < minAudio) {
         float samples[512];
         for (float & sample : samples) {
-            const int freq = 440;
+            const float freq = 293.66f;
             const float phase = currentAudioSample * freq / 8000.0f;
             sample = SDL_sinf(phase * 2 * SDL_PI_F);
             currentAudioSample++;
